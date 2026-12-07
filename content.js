@@ -15,10 +15,28 @@ window.SITE = {
 
   /* Replace each "url" with your real profile link when ready. */
   social: [
-    { name: "Facebook",  handle: "Nuel Osilama Global", url: "https://www.facebook.com/" },
-    { name: "Instagram", handle: "Nuel Osilama Global", url: "https://www.instagram.com/" },
-    { name: "LinkedIn",  handle: "Nuel Osilama Global", url: "https://www.linkedin.com/" },
-    { name: "TikTok",    handle: "Nuel Osilama Global", url: "https://www.tiktok.com/" }
+    social: [
+  {
+    name: "Facebook",
+    handle: "Nuel Osilama Global",
+    url: "https://www.facebook.com/share/1G6j1DdrCk/"
+  },
+  {
+    name: "Instagram",
+    handle: "Nuel Osilama Global",
+    url: "https://www.instagram.com/nuelosilamaglobal/"
+  },
+  {
+    name: "LinkedIn",
+    handle: "Nuel Osilama Global",
+    url: "https://www.linkedin.com/company/nuelosilamaglobal/"
+  },
+  {
+    name: "TikTok",
+    handle: "Nuel Osilama Global",
+    url: "https://www.tiktok.com/@nuelosilama"
+  }
+],
   ],
 
   /* ---------- Portfolio filter categories (order shown on the site) ---------- */
