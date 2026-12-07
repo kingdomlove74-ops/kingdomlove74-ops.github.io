@@ -15,7 +15,6 @@ window.SITE = {
 
   /* Replace each "url" with your real profile link when ready. */
   social: [
-    social: [
   {
     name: "Facebook",
     handle: "Nuel Osilama Global",
@@ -37,8 +36,6 @@ window.SITE = {
     url: "https://www.tiktok.com/@nuelosilama"
   }
 ],
-  ],
-
   /* ---------- Portfolio filter categories (order shown on the site) ---------- */
   categories: [
     "Graphic Design",
