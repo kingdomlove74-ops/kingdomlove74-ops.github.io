@@ -1,4 +1,10 @@
-name: Deploy Kingdom Love Portfolio
+# Kingdom Creatives — GitHub Pages workflow (use ONLY when you approve going live)
+#
+# Copy this file over .github/workflows/deploy.yml in your repository.
+# It publishes the website files at the top of the repository directly,
+# so future updates only need content.js and new files in assets/ — no ZIP.
+
+name: Deploy Kingdom Creatives
 
 on:
   push:
@@ -26,16 +32,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract website
-        run: unzip -o kingdom-love-portfolio-social-links-updated.zip
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: kingdom-love-portfolio
+          path: .
 
       - name: Deploy website
         id: deployment
