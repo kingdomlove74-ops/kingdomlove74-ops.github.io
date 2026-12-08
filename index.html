@@ -3,206 +3,302 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kingdom Love Portfolio</title>
-<meta name="description" content="Kingdom Love — Creative & Digital Marketing Professional. Graphic design, video editing, social media management, content creation, digital marketing and media sales strategy.">
+<title>Kingdom Creatives</title>
+<meta name="description" content="Kingdom Creatives — Design • Digital • Branding. Graphic design, logo and brand identity, video editing and production, social media management and digital marketing by Kingdom Love.">
 <meta name="author" content="Kingdom Love">
 <meta name="theme-color" content="#0a0a0a">
-<!-- After publishing, replace https://your-domain.com with your real web address -->
-<link rel="canonical" href="https://your-domain.com/">
+<link rel="canonical" href="https://kingdomlove74-ops.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kingdom Love — Creative & Digital Marketing Professional">
-<meta property="og:description" content="Graphic design, video editing, social media and digital marketing work by Kingdom Love.">
-<meta property="og:image" content="https://your-domain.com/assets/img/og-image.jpg">
-<meta property="og:url" content="https://your-domain.com/">
+<meta property="og:site_name" content="Kingdom Creatives">
+<meta property="og:title" content="Kingdom Creatives — Design • Digital • Branding">
+<meta property="og:description" content="Creative ideas. Powerful visuals. Digital impact. Graphic design, video production and digital marketing.">
+<meta property="og:image" content="https://kingdomlove74-ops.github.io/assets/img/og-image.jpg">
+<meta property="og:url" content="https://kingdomlove74-ops.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* Decide before first paint whether to show the intro:
+   only on a first visit in this browser session, and only when landing on the homepage.
+   Add ?intro to the address to see it again. */
+(function () {
+  var show = true;
+  try { if (sessionStorage.getItem("kc-intro-seen")) show = false; } catch (e) {}
+  if (/[?&]intro\b/.test(location.search)) show = true;
+  if (location.hash && location.hash !== "#home" && location.hash !== "#top") show = false;
+  document.documentElement.classList.add(show ? "intro-on" : "intro-off");
+})();
+</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Kingdom Love","jobTitle":"Creative & Digital Marketing Professional","email":"mailto:kingdomlove74@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Nasarawa State University, Keffi"},"knowsAbout":["Graphic Design","Video Editing","Social Media Management","Digital Marketing","Content Creation","Media Sales Strategy","Brand Communication"]}
+{"@context":"https://schema.org","@type":"Organization","name":"Kingdom Creatives","slogan":"Design • Digital • Branding","email":"mailto:kingdomlove74@gmail.com","founder":{"@type":"Person","name":"Kingdom Love","jobTitle":"Creative & Digital Marketing Professional","alumniOf":{"@type":"CollegeOrUniversity","name":"Nasarawa State University, Keffi"}},"knowsAbout":["Graphic Design","Logo Design","Brand Identity","Social Media Management","Digital Marketing","Video Editing and Production","Creative Strategy","Visual Communication"]}
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
+<!-- ============ CINEMATIC INTRO ============ -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Kingdom Creatives introduction">
+  <div class="intro-backdrop" id="introBackdrop"></div>
+  <video class="intro-video" id="introVideo" muted playsinline preload="auto" aria-label="Kingdom Creatives animated logo"></video>
+  <button class="intro-skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">→</span></button>
+  <button class="intro-start" id="introStart" type="button" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play intro
+  </button>
+  <div class="intro-ui">
+    <button class="intro-btn" id="introPause" type="button" aria-label="Pause intro">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="intro-btn" id="introSound" type="button" aria-label="Turn sound on" aria-pressed="false">
+      <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+    <div class="intro-progress" aria-hidden="true"><span id="introBar"></span></div>
+  </div>
+</div>
+
+<div class="page" id="page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a href="#home" class="brand" aria-label="Kingdom Love, home">
-      <img src="favicon.svg" alt="" width="34" height="34"><span>Kingdom Love</span>
+    <a href="#home" class="brand" aria-label="Kingdom Creatives, home">
+      <img src="assets/brand/kingdom-creatives-wordmark-white.webp" alt="Kingdom Creatives" width="1081" height="322">
     </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
     <nav id="menu" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#videos">Videos</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact" class="nav-cta">Hire me</a>
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#services" data-nav="services">Services</a>
+      <div class="drop">
+        <a href="#portfolio" data-nav="portfolio" class="drop-top">Portfolio <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <div class="drop-menu">
+          <a href="#graphic-design-gallery">Graphic Design</a>
+          <a href="#video-gallery">Video Production</a>
+        </div>
+      </div>
+      <a href="#contact" data-nav="contact" class="nav-cta">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-<!-- HOME -->
-<section class="hero band" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="kicker">Creative & Digital Marketing Professional</p>
-      <h1>Kingdom<br>Love</h1>
-      <p class="lead">I design visuals, edit videos and run social media that help businesses communicate clearly, strengthen their brand and sell their products and services.</p>
-      <div class="btns">
-        <a href="#portfolio" class="btn gold">View portfolio</a>
-        <a href="#contact" class="btn line">Get in touch</a>
-      </div>
-      <p class="since">Creating professionally since 2023</p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <img class="h1i" src="assets/img/trust-beyond-sight-thumb.webp" alt="" width="512" height="640" fetchpriority="high">
-      <img class="h2i" src="assets/img/weekend-of-possibilities-thumb.webp" alt="" width="511" height="640">
-      <img class="h3i" src="assets/img/isr-2-new-date-announcement-thumb.webp" alt="" width="533" height="640">
-    </div>
-  </div>
-</section>
+<!-- ================= HOME VIEW ================= -->
+<div class="view" id="view-home">
 
-<!-- ABOUT -->
-<section class="band about" id="about">
-  <div class="wrap about-grid">
-    <figure class="portrait reveal">
-      <img src="assets/img/kingdom-love-portrait.webp" alt="Kingdom Love at a real estate exhibition stand" width="959" height="1280" loading="lazy">
-    </figure>
-    <div class="reveal">
-      <h2>About me</h2>
-      <p class="big">I am a Creative & Digital Marketing Professional with experience in graphic design, video editing, social media management, content creation, digital marketing and media sales strategy.</p>
-      <p>I create visual content and marketing materials that help businesses communicate their message, strengthen their brand identity and promote their products and services.</p>
-      <p>Since 2023 I have worked across real estate, leadership development and media — managing social channels, designing campaign and event materials, editing promotional videos, presenting on screen and supporting sales and customer communication. I have also completed creative projects for other clients.</p>
-      <h3>Creative philosophy</h3>
-      <p>Good design starts with the message. Every flyer, post or video I make has one job: to say something clearly enough that the right person stops, understands it and acts. I keep layouts purposeful, let strong visuals lead, and make sure every piece fits the brand it represents.</p>
-      <dl class="facts">
-        <div><dt>Experience</dt><dd>2023 – Present</dd></div>
-        <div><dt>Education</dt><dd>B.Sc. Mass Communication</dd></div>
-        <div><dt>Focus</dt><dd>Design, video & social media</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="band services" id="services">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>Services</h2><p>What I can do for your brand.</p></div>
-    <ul class="svc-grid">
-      <li class="svc reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.5"/></svg><h3>Graphic Design</h3><p>Flyers, social graphics, event materials and campaign visuals with clear hierarchy and a strong first impression.</p></li>
-      <li class="svc reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2.5v9L17 14"/></svg><h3>Video Editing</h3><p>Promos, product showcases and short-form videos with captions, motion graphics and pacing built for social.</p></li>
-      <li class="svc reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg><h3>Social Media Management</h3><p>Planning, designing and publishing consistent content that keeps your pages active and on-brand.</p></li>
-      <li class="svc reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg><h3>Digital Marketing</h3><p>Promotional campaigns that put your offer in front of the right audience with a clear call to action.</p></li>
-      <li class="svc reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><h3>Content Creation</h3><p>Ideas, copy and visuals for posts, greetings, announcements and campaigns across platforms.</p></li>
-      <li class="svc reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V9l8-5 8 5v9"/><path d="M9 18v-5h6v5"/><path d="M2 20h20"/></svg><h3>Media Sales Strategy</h3><p>Content and messaging that supports sales — turning attention into enquiries and conversations.</p></li>
-      <li class="svc reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Brand Communication</h3><p>Keeping tone, colours and visuals consistent so every touchpoint tells the same brand story.</p></li>
-      <li class="svc cta reveal"><h3>Have a project in mind?</h3><a href="#contact">Start a conversation →</a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section class="band portfolio" id="portfolio">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>Portfolio</h2><p>Selected design and video work. Tap any project to view it in full.</p></div>
-    <div class="filters" role="toolbar" aria-label="Filter projects by category"></div>
-    <p class="count" aria-live="polite"></p>
-    <ul class="grid" id="grid"></ul>
-  </div>
-</section>
-
-<!-- VIDEO SHOWCASE -->
-<section class="band videos" id="videos">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>Video showcase</h2><p>Promotional and marketing videos I have edited. Press play to watch.</p></div>
-    <div class="vid-grid" id="vidGrid"></div>
-  </div>
-</section>
-
-<!-- EXPERIENCE + EDUCATION (light band) -->
-<section class="band light" id="experience">
-  <div class="wrap exp-grid">
-    <div>
-      <h2>Experience</h2>
-      <ol class="timeline" id="timeline"></ol>
-      <p class="note">I have also completed creative projects for other clients.</p>
-    </div>
-    <div class="side">
-      <div class="block reveal" id="tools">
-        <h2>Tools & software</h2>
-        <ul class="tools">
-          <li><span>Ps</span>Adobe Photoshop</li>
-          <li><span>Pr</span>Adobe Premiere Pro</li>
-          <li><span>Cd</span>CorelDRAW</li>
-          <li><span>Ca</span>Canva</li>
-          <li><span>Cc</span>CapCut</li>
-        </ul>
-      </div>
-      <div class="block reveal" id="education">
-        <h2>Education & certifications</h2>
-        <div class="edu">
-          <p class="yr">2018 – 2023</p>
-          <h3>B.Sc. Mass Communication</h3>
-          <p>Nasarawa State University, Keffi</p>
-        </div>
-        <div class="edu">
-          <p class="yr">2025</p>
-          <h3>Professional certifications</h3>
-          <p>Digital World Tech Academy</p>
-          <ul class="certs"><li>Digital Marketing</li><li>Graphic Design</li><li>Copywriting</li><li>Video Editing</li><li>Analytics</li></ul>
+  <!-- HERO -->
+  <section class="hero" id="home" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <h1 id="heroTitle"><span>Creative Ideas.</span> <span>Powerful Visuals.</span> <span class="b">Digital Impact.</span></h1>
+      <div class="hero-row">
+        <p class="lead">We transform ideas into compelling visual experiences through graphic design, video production, digital marketing and strategic brand communication.</p>
+        <div class="btns">
+          <a href="#portfolio" class="btn blue">View portfolio</a>
+          <a href="#contact" class="btn line">Contact</a>
         </div>
       </div>
     </div>
+    <div class="strip-wrap">
+      <div class="strip-head wrap"><h2 class="mini">Selected work</h2>
+        <div class="strip-ctrl"><button type="button" class="sq" data-strip="-1" aria-label="Previous projects">←</button><button type="button" class="sq" data-strip="1" aria-label="Next projects">→</button></div>
+      </div>
+      <ul class="strip" id="strip" aria-label="Selected creative projects"></ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="band about" id="about">
+    <div class="wrap about-grid">
+      <figure class="portrait reveal">
+        <img src="assets/img/kingdom-love-portrait.webp" alt="Kingdom Love, founder of Kingdom Creatives, at a real estate exhibition" width="959" height="1280" loading="lazy" decoding="async">
+        <figcaption>Kingdom Love, founder</figcaption>
+      </figure>
+      <div class="about-text reveal">
+        <p class="eyebrow">About Kingdom Creatives</p>
+        <h2>Clear ideas, made visible.</h2>
+        <p class="big">Kingdom Creatives is a creative and digital solutions brand that brings visual communication, strategic thinking and digital marketing together. We make the graphics, videos and campaigns that help businesses say what they mean and be remembered for it.</p>
+        <p>The studio is led by Kingdom Love, a Creative & Digital Marketing Professional working since 2023. Kingdom has worked across real estate, leadership development and media: managing social channels, designing campaign and event materials, editing promotional videos, presenting on screen and supporting sales and customer communication. Kingdom has also completed creative projects for other clients.</p>
+        <div class="principles">
+          <div><h3>Message first</h3><p>Every piece has one job: to say something clearly enough that the right person stops, understands and acts.</p></div>
+          <div><h3>Strategy behind the visual</h3><p>Design decisions follow the audience, the platform and the goal, not trends.</p></div>
+          <div><h3>One consistent brand</h3><p>Colour, type and tone stay consistent across every post, flyer and video.</p></div>
+        </div>
+        <dl class="facts">
+          <div><dt>Working since</dt><dd>2023</dd></div>
+          <div><dt>Education</dt><dd>B.Sc. Mass Communication</dd></div>
+          <div><dt>Certifications</dt><dd>5 professional, 2025</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="band services" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Services</h2><p>Everything a brand needs to look sharp and communicate clearly, from one studio.</p></div>
+      <ul class="svc-grid">
+        <li class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.5"/></svg><h3>Graphic Design</h3><p>Flyers, social graphics, posters and event materials with clear hierarchy and a strong first impression.</p></li>
+        <li class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 15.5 12 7l4 8.5M9.6 12.5h4.8"/></svg><h3>Logo Design</h3><p>Distinctive marks that work at every size, from a profile picture to a building sign.</p></li>
+        <li class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="8"/><circle cx="17" cy="8" r="4"/><path d="M3 20h18M7 16h10"/></svg><h3>Brand Identity Development</h3><p>Colour, typography and visual rules that make a brand recognisable everywhere it appears.</p></li>
+        <li class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg><h3>Social Media Management</h3><p>Planning, designing and publishing consistent content that keeps your pages active and on-brand.</p></li>
+        <li class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg><h3>Digital Marketing</h3><p>Promotional campaigns that put your offer in front of the right audience with a clear call to action.</p></li>
+        <li class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14"/><path d="M17 10l4-2.5v9L17 14M8.5 9.5v5l4-2.5z"/></svg><h3>Video Editing and Production</h3><p>Promos, product showcases and short-form edits with captions, motion graphics and pacing built for social.</p></li>
+        <li class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><h3>Creative Strategy</h3><p>Turning business goals into campaign ideas, content plans and messages people respond to.</p></li>
+        <li class="svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Visual Communication</h3><p>Making complex information simple to read at a glance, for announcements, events and offers.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="band portfolio" id="portfolio">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Portfolio</h2>
+        <div class="tabs" role="navigation" aria-label="Portfolio sections">
+          <a href="#featured-graphics">Graphic Design</a>
+          <a href="#featured-videos">Video Production</a>
+        </div>
+      </div>
+
+      <div class="sub" id="featured-graphics">
+        <div class="sub-head"><h3>Featured graphic design</h3><p id="gCount"></p></div>
+        <ul class="masonry" id="featuredGraphics"></ul>
+        <div class="more"><a class="btn blue big" href="#graphic-design-gallery">View all graphic designs <span aria-hidden="true">→</span></a></div>
+      </div>
+
+      <div class="sub" id="featured-videos">
+        <div class="sub-head"><h3>Featured video production</h3><p id="vCount"></p></div>
+        <div class="vrow" id="featuredVideos"></div>
+        <div class="more"><a class="btn blue big" href="#video-gallery">View all videos <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE + CREDIBILITY (light band) -->
+  <section class="band light" id="experience">
+    <div class="wrap exp-grid">
+      <div>
+        <h2>Experience</h2>
+        <ol class="timeline" id="timeline"></ol>
+        <p class="note">Also: creative projects completed for other clients.</p>
+      </div>
+      <div class="side">
+        <div class="block" id="tools">
+          <h2>Tools & software</h2>
+          <ul class="tools">
+            <li><span>Ps</span>Adobe Photoshop</li>
+            <li><span>Pr</span>Adobe Premiere Pro</li>
+            <li><span>Cd</span>CorelDRAW</li>
+            <li><span>Ca</span>Canva</li>
+            <li><span>Cc</span>CapCut</li>
+          </ul>
+        </div>
+        <div class="block" id="education">
+          <h2>Education & certifications</h2>
+          <div class="edu">
+            <p class="yr">2018 – 2023</p>
+            <h3>B.Sc. Mass Communication</h3>
+            <p>Nasarawa State University, Keffi</p>
+          </div>
+          <div class="edu">
+            <p class="yr">2025</p>
+            <h3>Professional certifications</h3>
+            <p>Digital World Tech Academy</p>
+            <ul class="certs"><li>Digital Marketing</li><li>Graphic Design</li><li>Copywriting</li><li>Video Editing</li><li>Analytics</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="band contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <h2>Have a project in mind?<br><span>Let's make it visible.</span></h2>
+        <p>Design, video, social media and marketing projects. Message directly and get a reply from Kingdom.</p>
+      </div>
+      <div class="reveal">
+        <div class="c-btns">
+          <a class="c-card" id="waBtn" href="https://wa.me/2348032858396" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.1-1.1 1.9.8-.4 1.6c-3.6.4-7.9-3.5-7.6-7.2l1.6-.4.8 1.9z"/></svg>
+            <span><small>WhatsApp</small><b>0803 285 8396</b></span><em aria-hidden="true">↗</em>
+          </a>
+          <a class="c-card" id="mailBtn" href="mailto:kingdomlove74@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>
+            <span><small>Email</small><b>kingdomlove74@gmail.com</b></span><em aria-hidden="true">↗</em>
+          </a>
+        </div>
+        <ul class="social" id="social" aria-label="Social media"></ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GRAPHIC DESIGN GALLERY VIEW ================= -->
+<section class="view gallery-view" id="graphic-design-gallery" hidden aria-labelledby="gTitle">
+  <div class="wrap">
+    <a class="back" href="#portfolio"><span aria-hidden="true">←</span> Back to portfolio</a>
+    <div class="g-head">
+      <h1 id="gTitle">Graphic design</h1>
+      <p class="g-count" aria-live="polite" id="gAllCount"></p>
+    </div>
+    <div class="filters" id="gFilters" role="toolbar" aria-label="Filter graphic designs by category"></div>
+    <ul class="masonry" id="allGraphics"></ul>
+    <div class="g-foot"><a class="btn line" href="#video-gallery">Next: video production <span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="band contact" id="contact">
-  <div class="wrap contact-in reveal">
-    <h2>Let's create something<br>your audience remembers.</h2>
-    <p>Available for design, video, social media and marketing projects. Reach me directly:</p>
-    <div class="c-btns">
-      <a class="c-card" id="mailBtn" href="mailto:kingdomlove74@gmail.com">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        <span><small>Email</small><b>kingdomlove74@gmail.com</b></span>
-      </a>
-      <a class="c-card wa" id="waBtn" href="https://wa.me/2348032858396" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1.1-1.1 1.9.8-.4 1.6c-3.6.4-7.9-3.5-7.6-7.2l1.6-.4.8 1.9z"/></svg>
-        <span><small>WhatsApp</small><b>0803 285 8396</b></span>
-      </a>
+<!-- ================= VIDEO GALLERY VIEW ================= -->
+<section class="view gallery-view" id="video-gallery" hidden aria-labelledby="vTitle">
+  <div class="wrap">
+    <a class="back" href="#portfolio"><span aria-hidden="true">←</span> Back to portfolio</a>
+    <div class="g-head">
+      <h1 id="vTitle">Video production</h1>
+      <p class="g-count" aria-live="polite" id="vAllCount"></p>
     </div>
-    <ul class="social" id="social"></ul>
+    <div class="filters" id="vFilters" role="toolbar" aria-label="Filter videos by category"></div>
+    <div class="vgrid" id="allVideos"></div>
+    <div class="g-foot"><a class="btn line" href="#graphic-design-gallery"><span aria-hidden="true">←</span> Graphic design</a></div>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <p><img src="favicon.svg" alt="" width="26" height="26"> © <span id="yr">2026</span> Kingdom Love. Creative & Digital Marketing Professional.</p>
-    <a href="#home">Back to top ↑</a>
+  <div class="wrap">
+    <div class="foot-top">
+      <img src="assets/brand/kingdom-creatives-logo-white.webp" alt="Kingdom Creatives — Design, Digital, Branding" width="1081" height="370" loading="lazy">
+      <nav aria-label="Footer">
+        <a href="#about">About</a><a href="#services">Services</a><a href="#graphic-design-gallery">Graphic design</a><a href="#video-gallery">Video production</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="yr">2026</span> Kingdom Creatives. Portfolio work by Kingdom Love.</p>
+      <button type="button" class="linkish" id="replayIntro">Replay intro</button>
+    </div>
   </div>
 </footer>
+</div>
 
-<!-- Lightbox -->
+<!-- Lightbox for graphic designs -->
 <dialog class="lb" id="lb" aria-labelledby="lbTitle">
   <div class="lb-in">
-    <button class="lb-x" aria-label="Close">×</button>
-    <button class="lb-nav prev" aria-label="Previous project">‹</button>
+    <button class="lb-x" type="button" aria-label="Close">×</button>
+    <button class="lb-nav prev" type="button" aria-label="Previous design">←</button>
     <div class="lb-media" id="lbMedia"></div>
-    <button class="lb-nav next" aria-label="Next project">›</button>
+    <button class="lb-nav next" type="button" aria-label="Next design">→</button>
     <div class="lb-cap">
+      <p class="lb-n" id="lbN"></p>
       <h3 id="lbTitle"></h3>
       <p class="lb-client" id="lbClient"></p>
       <p id="lbDesc"></p>
-      <p class="lb-tags" id="lbTags"></p>
     </div>
   </div>
 </dialog>

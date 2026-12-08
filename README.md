@@ -1,33 +1,63 @@
-# Kingdom Love — Portfolio Website
+# Kingdom Creatives — Website
 
-A fast, static portfolio site (HTML, CSS and JavaScript). There's no build step and nothing to install.
+Design • Digital • Branding
 
-## Files
-- `index.html`: page structure, the About, Services, Tools and Education text, and the SEO tags
-- `content.js`: **edit this to update the site**: projects, videos, experience, contact details and social links
-- `styles.css`: design (colours, fonts, layout)
-- `app.js`: builds the portfolio, filters, lightbox and video showcase from `content.js`
-- `assets/img`: optimised images (WebP), `assets/video`: compressed videos and poster frames
-- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: site icons
+A fast, static website (HTML, CSS and plain JavaScript). There's no framework, no build step and nothing to install.
 
-## Preview on your computer
-Double-clicking `index.html` works in most browsers. For a preview exactly like the live site, run this from the project folder:
-    python3 -m http.server 8000
-Then open http://localhost:8000
+## Preview it on your computer
 
-## Add a new project
-1. Export your design as JPG/PNG, about 1080 px wide. Convert it to WebP for speed (for example at squoosh.app) and save two copies in `assets/img/`: the full size (`my-project.webp`) and a smaller one about 640 px wide (`my-project-thumb.webp`).
-2. In `content.js`, copy an existing project block inside `projects: [ ... ]` and change the title, image paths, categories and description.
-3. Videos: save an MP4 (H.264, 720p is plenty) plus a poster JPG in `assets/video/`, then copy one of the video blocks. Set `orientation` to `"portrait"` or `"landscape"`. Add `featured: true` to show a video large at the top of the Video Showcase. Only one video should be featured.
-4. Categories must match the names in the `categories` list exactly. Filter counts update by themselves.
+1. Unzip the project.
+2. Open a terminal in the project folder and run:
+   `python3 preview-server.py` (on Windows: `python preview-server.py`)
+3. Open http://localhost:8000
 
-## Update social links
-In `content.js`, replace the placeholder `url` values in `social` with your real profile links.
+Double-clicking `index.html` also works in most browsers. The preview server matches GitHub Pages more closely, because it lets you scrub through videos.
 
-## Publish online (free)
-**Netlify (easiest):** go to app.netlify.com/drop and drag the whole project folder onto the page. You'll get a live link in seconds. You can add a custom domain under Domain settings.
-**Vercel:** create a free account, choose "Add New → Project", upload or import the folder (Framework preset: Other), then Deploy.
-**GitHub Pages:** upload the files to a new repository, then go to Settings → Pages → Deploy from branch → main / root.
+The intro plays once per browser session. To watch it again, use **Replay intro** in the footer, or open http://localhost:8000/?intro
 
-## After publishing
-In `index.html`, replace every `https://your-domain.com` with your real address. This lets link previews on WhatsApp, LinkedIn and Facebook show `assets/img/og-image.jpg`.
+## Files and folders
+
+| Path | What it is |
+|---|---|
+| `content.js` | **The file you edit**: graphics, videos, featured picks, experience, contact and social links |
+| `index.html` | Page structure and fixed text (About, Services, Tools, Education) |
+| `styles.css` | Design |
+| `app.js` | Intro, galleries, filters, lightbox, video player and navigation (no need to edit) |
+| `assets/brand/` | Kingdom Creatives logo (white and black, with and without tagline) |
+| `assets/intro/` | Animated logo intro: landscape and portrait versions, plus poster images |
+| `assets/img/` | Graphic designs: full size, plus `-thumb` small copies |
+| `assets/video/` | Portfolio videos and their poster images |
+| `preview-server.py` | Local preview server |
+| `deploy/` | Optional workflow, used only when you approve going live (see DEPLOY.md) |
+| `.github/workflows/deploy.yml` | Your **current** live deployment, unchanged |
+
+## Add a graphic design
+
+1. Export the design (JPG/PNG) and convert it to WebP, for example at squoosh.app. Save two copies in `assets/img/`:
+   - `my-design.webp`: about 1200 px wide
+   - `my-design-thumb.webp`: about 640 px wide
+2. In `content.js`, copy any block inside `graphics: [ ... ]` and change the details:
+
+```js
+{
+  title: "My New Design",
+  categories: ["Social Media Content"],
+  image: "assets/img/my-design.webp",
+  thumb: "assets/img/my-design-thumb.webp",
+  ratio: "4/5",            // width/height of the design (optional)
+  client: "Client Name",   // or "" if none
+  description: "One or two sentences about the design.",
+  featured: false          // true = also show on the homepage
+}
+```
+
+## Add a video
+
+1. Export as MP4 (H.264, 720p is plenty) and keep each file under 25 MB if you upload through the GitHub website. Save it and a poster JPG (one still frame) in `assets/video/`.
+2. Copy a block inside `videos: [ ... ]` and set `orientation` to `"portrait"` (9:16) or `"landscape"` (16:9).
+
+## Choose featured work
+
+Set `featured: true` or `featured: false` on any project. Featured graphics appear in the homepage filmstrip and the Featured Graphic Design section. Featured videos appear in Featured Video Production. Everything always appears in the full galleries. There's no limit on numbers. Three or six featured items fill whole rows best.
+
+Categories for the gallery filters are listed in `graphicCategories` and `videoCategories` in `content.js`. A filter only appears once at least one project uses it.
